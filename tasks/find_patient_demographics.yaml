@@ -1,0 +1,15 @@
+id: find_patient_demographics
+goal: "Open the demographics view for patient Doe, Jane."
+inputs:
+  patient_query: "Doe, Jane"
+max_steps: 25
+reset_seed: demographics_default
+expected_outcome:
+  description: >-
+    The patient demographics panel is open and shows the patient's identity
+    (name and basic identifiers).
+  observable_text_hints:
+    - "Patient Information"
+    - "Doe, Jane"
+  failure_hints:
+    - "No matching patients found"

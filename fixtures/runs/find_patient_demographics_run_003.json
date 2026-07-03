@@ -1,0 +1,22 @@
+{
+  "task_id": "find_patient_demographics",
+  "run_id": "fpd-003",
+  "seed": "demographics_timeout",
+  "status": "timeout",
+  "steps_taken": 25,
+  "latency_seconds": 120.4,
+  "cost_usd": 0.214,
+  "agent_claimed_success": false,
+  "trace": [
+    {"step": 0, "action": "Click(x=60,y=70)", "note": "missed search icon"},
+    {"step": 1, "action": "Click(x=60,y=70)", "note": "retry, still wrong target"},
+    {"step": 2, "action": "Scroll(amount=-3)", "note": "looking around"},
+    {"step": 24, "action": "Wait(seconds=2.0)", "note": "stuck; hit max_steps"}
+  ],
+  "final_screen_text_sample": ["eCW", "Patient search icon"],
+  "failure": {
+    "error_code": "ECW_PATIENT_SEARCH_NOT_OPEN",
+    "reason_code": "MAX_STEPS_EXCEEDED",
+    "reason_message": "Never opened patient search; exhausted step budget."
+  }
+}

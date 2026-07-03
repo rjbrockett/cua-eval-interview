@@ -1,0 +1,30 @@
+id: open_patient_chart_live
+goal: "Find patient Wars, Xena and open their medical chart summary."
+inputs:
+  patient_query: "Wars, Xena"
+max_steps: 30
+reset_seed: null  # no reset() implementation exists yet -- see DESIGN.md
+expected_outcome:
+  description: >-
+    The patient's chart / medical summary view is open for the correct
+    patient (Xena Wars, PRN WX103447).
+  observable_text_hints:
+    - "Xena Wars"
+    # "WX103447" deliberately dropped -- was in the original version of
+    # this file, removed based on real evidence, not preference. Across
+    # every live observation: "Xena Wars" succeeded 3/3 times; "WX103447"
+    # failed on both actual live runs it was tested against, despite
+    # scoring 67 confidence (not marginal) in an isolated post-hoc retest
+    # on the same-looking screenshot. That combination points to genuine
+    # run-to-run OCR variability on this specific string -- it renders
+    # extremely tightly kerned ("PRN:WX103447 32yrsF DOB:...", no spaces
+    # between fields), right at Tesseract's legibility limit even
+    # upscaled. See harness/ocr.py and DESIGN.md for the full
+    # investigation. "Xena Wars" alone is a reasonable trade-off: unique
+    # enough on this page to still confirm the correct chart is open,
+    # without depending on a hint that's proven unreliable for this
+    # verifier pipeline.
+  failure_hints:
+    - "No matching patients found"  # NOT yet confirmed against a real empty
+      # PF search result -- carried over from the original task as a
+      # plausible guess, not verified live. See DESIGN.md.

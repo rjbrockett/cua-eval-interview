@@ -1,0 +1,15 @@
+id: open_patient_chart
+goal: "Find patient Doe, Jane and open their medical chart summary."
+inputs:
+  patient_query: "Doe, Jane"
+max_steps: 30
+reset_seed: chart_default
+expected_outcome:
+  description: >-
+    The patient's chart / medical summary view is open for the correct
+    patient.
+  observable_text_hints:
+    - "Patient Information"
+    - "Doe, Jane"
+  failure_hints:
+    - "No matching patients found"

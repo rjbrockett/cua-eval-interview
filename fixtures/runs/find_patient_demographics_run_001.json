@@ -1,0 +1,18 @@
+{
+  "task_id": "find_patient_demographics",
+  "run_id": "fpd-001",
+  "seed": "demographics_default",
+  "status": "completed",
+  "steps_taken": 4,
+  "latency_seconds": 31.7,
+  "cost_usd": 0.052,
+  "agent_claimed_success": true,
+  "trace": [
+    {"step": 0, "action": "Click(x=98,y=70)", "note": "open patient search"},
+    {"step": 1, "action": "TypeText('Doe, Jane')", "note": "type query"},
+    {"step": 2, "action": "Press('enter')", "note": "submit search"},
+    {"step": 3, "action": "Click(x=104,y=133)", "note": "select result row"}
+  ],
+  "final_screen_text_sample": ["Patient Information", "Doe, Jane", "DOB: 01/01/1980"],
+  "failure": null
+}

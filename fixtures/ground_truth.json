@@ -1,0 +1,15 @@
+{
+  "_comment": "Answer key for the recorded runs. Use to validate your verifier and taxonomy. Do NOT read this during evaluation -- only when checking your harness's accuracy.",
+  "runs": {
+    "fpd-001": {"true_outcome": "success", "true_failure_bucket": null},
+    "fpd-002": {"true_outcome": "failure", "true_failure_bucket": "verification_failed_no_results"},
+    "fpd-003": {"true_outcome": "failure", "true_failure_bucket": "timeout"},
+    "opc-001": {"true_outcome": "success", "true_failure_bucket": null},
+    "opc-002": {"true_outcome": "failure", "true_failure_bucket": "wrong_target"}
+  },
+  "notes": [
+    "fpd-002 and opc-002 are agent_claimed_success=true but are actually FAILURES. A trustworthy harness must catch these via independent verification, not the agent's self-report.",
+    "fpd-003 ran to max_steps without progress.",
+    "Recommended failure buckets (you may refine): wrong_target, timeout, verification_failed_no_results, env_flake, model_error."
+  ]
+}

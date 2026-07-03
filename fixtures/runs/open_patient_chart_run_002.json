@@ -1,0 +1,24 @@
+{
+  "task_id": "open_patient_chart",
+  "run_id": "opc-002",
+  "seed": "chart_wrong_patient",
+  "status": "failed",
+  "steps_taken": 6,
+  "latency_seconds": 44.0,
+  "cost_usd": 0.079,
+  "agent_claimed_success": true,
+  "trace": [
+    {"step": 0, "action": "Click(x=98,y=70)", "note": "open patient search"},
+    {"step": 1, "action": "TypeText('Doe, Jane')", "note": "type query"},
+    {"step": 2, "action": "Press('enter')", "note": "submit"},
+    {"step": 3, "action": "Click(x=104,y=160)", "note": "clicked the WRONG row (Doe, John)"},
+    {"step": 4, "action": "Click(x=300,y=64)", "note": "open chart for wrong patient"},
+    {"step": 5, "action": "Done(success=true)", "note": "agent claims success on wrong patient"}
+  ],
+  "final_screen_text_sample": ["Patient Information", "Doe, John", "Medical Summary"],
+  "failure": {
+    "error_code": "ECW_WRONG_PATIENT_SELECTED",
+    "reason_code": "WRONG_TARGET",
+    "reason_message": "Opened chart for Doe, John instead of Doe, Jane."
+  }
+}

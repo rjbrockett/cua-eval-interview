@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cua-eval-interview"
+version = "0.1.0"
+description = "Take-home: build a reliability evaluation harness for a vision-based computer-use agent."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "pyautogui>=0.9.54",
+    "mss>=9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+# Needed only to run FrontierAgent live (PNG-encodes screenshots for the
+# Messages API). No API-client SDK dependency -- FrontierAgent talks to
+# the Anthropic API directly over stdlib urllib.
+frontier = [
+    "pillow>=10.0",
+]
+# Needed only to run live evaluation (harness.ocr backs the default
+# text_extractor). Also requires the `tesseract` binary itself installed
+# separately -- pip only installs the Python wrapper, see harness/ocr.py.
+ocr = [
+    "pytesseract>=0.3.10",
+]
+
+# Verification engine choice (pytesseract, above) is documented in
+# harness/ocr.py, including why local Tesseract over a cloud/vision-model
+# call. Tier 2 (VlmJudgeVerifier, harness/verifier.py) is still a stub --
+# add a model client dependency here if/when that gets implemented.
+
+[tool.setuptools]
+packages = ["env", "agent", "harness"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
